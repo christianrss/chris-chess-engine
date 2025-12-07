@@ -21,5 +21,7 @@ bin:
 
 clean:
 	rm -rf bin/*.o bin/chris-chess
+run:
+	./bin/chris-chess
 
 .PHONY: all clean
