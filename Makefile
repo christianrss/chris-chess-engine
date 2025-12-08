@@ -3,6 +3,7 @@ include config.mk
 GCC = gcc
 LIBS = ${CHESS_LIBS}
 INCLUDES = ${CHESS_INCLUDES}
+EXT_FILES = ${CHESS_EXT_FILES}
 CFLAGS = -Wall -Wextra -ggdb
 
 SRC_FILES = $(wildcard src/*.c)
@@ -14,7 +15,7 @@ bin/%.o: src/%.c | bin
 	${GCC} -c $< -o $@ ${LIBS} ${CFLAGS} ${INCLUDES}
 
 bin/chris-chess: $(OBJ_FILES) | bin
-	${GCC} $^ -o $@ ${LIBS} ${CFLAGS} ${INCLUDES}
+	${GCC} $^ -o $@ ${LIBS} ${CFLAGS} ${INCLUDES} ${EXT_FILES}
 
 bin:
 	mkdir -p bin
